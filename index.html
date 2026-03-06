@@ -1,74 +1,106 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>Esthetic Dental Lab | Tiruchirappalli</title>
+
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Esthetic Dental Lab Trichy | Digital Dental Lab</title>
+
+<meta name="description" content="Esthetic Dental Lab Trichy provides zirconia, crown bridge, implants, intraoral scanner services with advanced digital dentistry technology.">
+
+<meta name="keywords" content="Dental Lab Trichy, Zirconia Crown Trichy, Intraoral Scanner Trichy, Digital Dental Lab">
+
 <style>
 
 body{
+font-family:Arial;
 margin:0;
-font-family:Arial, sans-serif;
-background:#111;
+background:#0c0c0c;
 color:white;
 }
 
 header{
-background:linear-gradient(135deg,#000,#1c1c1c);
-padding:60px 20px;
+background:black;
+padding:30px;
 text-align:center;
 border-bottom:3px solid gold;
 }
 
 header h1{
-margin:0;
-font-size:32px;
 color:gold;
 }
 
-header p{
-color:#ccc;
+.hero{
+padding:60px;
+text-align:center;
+background:linear-gradient(#000,#111);
 }
 
-section{
-padding:40px 20px;
-text-align:center;
+.hero h2{
+color:gold;
+}
+
+.section{
+padding:50px 20px;
 }
 
 h2{
 color:gold;
-margin-bottom:20px;
+text-align:center;
+margin-bottom:30px;
 }
 
 .services{
 display:grid;
-grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
 gap:20px;
 }
 
 .card{
-background:#1c1c1c;
+background:#111;
 padding:20px;
 border-radius:10px;
-border:1px solid #333;
 }
 
-.card:hover{
-border:1px solid gold;
+.gallery{
+position:relative;
+max-width:900px;
+margin:auto;
 }
 
-.team p{
-margin:5px 0;
+.gallery img{
+width:100%;
+border-radius:10px;
+display:none;
+}
+
+.gallery img.active{
+display:block;
+}
+
+.slot{
+background:green;
+padding:10px;
+margin:5px;
+display:inline-block;
+border-radius:8px;
+cursor:pointer;
+}
+
+.review{
+text-align:center;
+}
+
+.upload{
+text-align:center;
 }
 
 footer{
-background:#000;
-padding:20px;
-border-top:2px solid gold;
-}
-
-a{
-color:gold;
-text-decoration:none;
+background:black;
+padding:30px;
+text-align:center;
+margin-top:40px;
 }
 
 </style>
@@ -77,58 +109,205 @@ text-decoration:none;
 <body>
 
 <header>
+
 <h1>Esthetic Dental Lab</h1>
-<p>Precision. Perfection. Esthetic Excellence.</p>
+
+<p>Precision • Perfection • Esthetic Excellence</p>
+
 </header>
 
-<section>
+<div class="hero">
+
+<h2>Digital Dentistry Innovation in Trichy</h2>
+
+<p>
+
+First installation of Chamlian NCL-100 DMLS Machine in our region.
+
+Berilium Free Cobalt Chromium Metal.
+
+</p>
+
+</div>
+
+<section class="section">
+
 <h2>Our Services</h2>
+
 <div class="services">
-<div class="card">Crown & Bridge</div>
-<div class="card">Zirconia</div>
-<div class="card">E-Max Veneers</div>
-<div class="card">Implants</div>
-<div class="card">CAD/CAM Designing</div>
+
+<div class="card">
+
+<h3>Crown & Bridge</h3>
+
+<p>Precision crown restorations with perfect clearance.</p>
+
 </div>
-</section>
 
-<section>
-<h2>Our Team</h2>
-<div class="team">
-<p><strong>Founder:</strong> Dr. Mohamed Yaseen</p>
-<p><strong>Managing Director:</strong> Mohamed Rafeeq</p>
-<p><strong>Manager:</strong> Noor Ameen A</p>
+<div class="card">
+
+<h3>Zirconia</h3>
+
+<p>Premium zirconia restorations.</p>
+
+<p><b>Lifetime Warranty</b></p>
+
 </div>
+
+<div class="card">
+
+<h3>Emax Veneers</h3>
+
+<p>Ultra esthetic ceramic veneers.</p>
+
+<p><b>15 Year Warranty</b></p>
+
+</div>
+
+<div class="card">
+
+<h3>Implants</h3>
+
+<p>Digital implant restorations.</p>
+
+<p><b>FREE Intraoral Scan</b></p>
+
+</div>
+
+</div>
+
 </section>
 
-<section>
-<h2>Contact Us</h2>
-<p><strong>Phone:</strong> +91 9952469738</p>
-<p>No.15, Rajappa Nagar East,<br>
-Rail Nagar, Malayappa Nagar,<br>
-Arriyamangalam,<br>
-Tiruchirappalli, Tamil Nadu – 620010</p>
+<section class="section">
+
+<h2>Intraoral Scanner Booking</h2>
+
+<p style="text-align:center">
+
+Available : 10:30 AM – 9:00 PM
+
+</p>
+
+<div style="text-align:center">
+
+<div class="slot" onclick="book('10:30 AM')">10:30</div>
+<div class="slot" onclick="book('11:15 AM')">11:15</div>
+<div class="slot" onclick="book('12:00 PM')">12:00</div>
+<div class="slot" onclick="book('12:45 PM')">12:45</div>
+
+<div style="color:red">4 PM – 7 PM FULLY BOOKED</div>
+
+<div class="slot" onclick="book('7:00 PM')">7:00</div>
+<div class="slot" onclick="book('7:45 PM')">7:45</div>
+
+</div>
+
 </section>
 
-<section>
-<h2>Find Us</h2>
-<iframe 
-src="https://maps.google.com/maps?q=RP2M+V7 Tiruchirappalli&t=&z=15&ie=UTF8&iwloc=&output=embed"
-width="100%" height="300" style="border:0;">
-</iframe>
+<section class="section">
+
+<h2>Gallery</h2>
+
+<div class="gallery">
+
+<img src="scanner.jpg" class="active">
+<img src="machine.jpg">
+<img src="lab.jpg">
+
+</div>
+
+</section>
+
+<section class="section review">
+
+<h2>Google Reviews</h2>
+
+<p>
+
+Click below to read and post reviews
+
+</p>
+
+<a href="https://g.page/r/CbFBahalamHvEBE/review" target="_blank">
+
+Leave Google Review
+
+</a>
+
+</section>
+
+<section class="section upload">
+
+<h2>Doctor Case Upload</h2>
+
+<p>Doctors can upload cases here</p>
+
+<a href="https://forms.gle/" target="_blank">
+
+Upload Case
+
+</a>
+
 </section>
 
 <footer>
-<p>© 2026 Esthetic Dental Lab | All Rights Reserved</p>
+
+<p>
+
+Phone : 9952469738
+
+</p>
+
+<p>
+
+No 15 Rajappa Nagar East  
+Rail Nagar  
+Ariyamangalam  
+Trichy 620010
+
+</p>
+
+<p>
+
+Founder : Dr Mohamed Yaseen  
+MD : Mohamed Rafeeq  
+Manager : Noor Ameen
+
+</p>
+
+<p>
+
+GST : 33BKQPM7312A2ZE
+
+</p>
+
 </footer>
 
-<a href="https://wa.me/919952469738"
-style="position:fixed;bottom:20px;right:20px;
-background:#25D366;color:white;
-padding:15px 20px;border-radius:50px;
-font-weight:bold;">
-WhatsApp
-</a>
+<script>
+
+function book(time){
+
+var msg="Hello Esthetic Dental Lab, I want to book Intraoral Scan Appointment at "+time;
+
+window.open("https://wa.me/919952469738?text="+msg);
+
+}
+
+var slide=0;
+
+setInterval(function(){
+
+var images=document.querySelectorAll(".gallery img");
+
+images[slide].classList.remove("active");
+
+slide=(slide+1)%images.length;
+
+images[slide].classList.add("active");
+
+},3000);
+
+</script>
 
 </body>
 </html>
