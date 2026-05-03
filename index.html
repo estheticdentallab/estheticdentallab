@@ -4,309 +4,1315 @@
 <meta name="google-site-verification" content="iJm-IF4aLc9T19-0B0D5cvUVtKl2yv63n921lwnt7AA" />
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Esthetic Dental Lab Trichy | Digital Dental Lab</title>
-
 <meta name="description" content="Esthetic Dental Lab Trichy provides zirconia, crown bridge, implants, intraoral scanner services with advanced digital dentistry technology.">
-
 <meta name="keywords" content="Dental Lab Trichy, Zirconia Crown Trichy, Intraoral Scanner Trichy, Digital Dental Lab">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 
 <style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --gold-dim: #8a6d2f;
+    --black: #080808;
+    --dark: #0e0e0e;
+    --card: #141414;
+    --text: #d4d4d4;
+    --white: #f5f0e8;
+  }
 
-body{
-font-family:Arial;
-margin:0;
-background:#0c0c0c;
-color:white;
-}
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-header{
-background:black;
-padding:30px;
-text-align:center;
-border-bottom:3px solid gold;
-}
+  html { scroll-behavior: smooth; }
 
-header h1{
-color:gold;
-}
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--black);
+    color: var(--text);
+    overflow-x: hidden;
+  }
 
-.hero{
-padding:60px;
-text-align:center;
-background:linear-gradient(#000,#111);
-}
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 50px;
+    background: rgba(8,8,8,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+    transition: padding 0.3s;
+  }
 
-.hero h2{
-color:gold;
-}
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    color: var(--gold);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
 
-.section{
-padding:50px 20px;
-}
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
 
-h2{
-color:gold;
-text-align:center;
-margin-bottom:30px;
-}
+  .nav-links a {
+    color: var(--text);
+    text-decoration: none;
+    font-size: 0.82rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
 
-.services{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-gap:20px;
-}
+  .nav-links a:hover { color: var(--gold); }
 
-.card{
-background:#111;
-padding:20px;
-border-radius:10px;
-}
+  .nav-cta {
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    padding: 9px 22px;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s;
+  }
 
-.gallery{
-position:relative;
-max-width:900px;
-margin:auto;
-}
+  .nav-cta:hover {
+    background: var(--gold);
+    color: var(--black);
+  }
 
-.gallery img{
-width:100%;
-border-radius:10px;
-display:none;
-}
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 120px 40px 80px;
+    position: relative;
+    background:
+      radial-gradient(ellipse 60% 50% at 50% 30%, rgba(201,168,76,0.08) 0%, transparent 70%),
+      var(--black);
+    overflow: hidden;
+  }
 
-.gallery img.active{
-display:block;
-}
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(
+      90deg,
+      rgba(201,168,76,0.03) 0px, rgba(201,168,76,0.03) 1px,
+      transparent 1px, transparent 80px
+    ), repeating-linear-gradient(
+      0deg,
+      rgba(201,168,76,0.03) 0px, rgba(201,168,76,0.03) 1px,
+      transparent 1px, transparent 80px
+    );
+    pointer-events: none;
+  }
 
-.slot{
-background:green;
-padding:10px;
-margin:5px;
-display:inline-block;
-border-radius:8px;
-cursor:pointer;
-}
+  .hero-tag {
+    font-size: 0.72rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
 
-.review{
-text-align:center;
-}
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 7vw, 6.5rem);
+    font-weight: 300;
+    color: var(--white);
+    line-height: 1.05;
+    margin-bottom: 10px;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.35s forwards;
+  }
 
-.upload{
-text-align:center;
-}
+  .hero h1 span {
+    color: var(--gold);
+    font-style: italic;
+  }
 
-footer{
-background:black;
-padding:30px;
-text-align:center;
-margin-top:40px;
-}
+  .hero-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+    color: rgba(201,168,76,0.6);
+    font-weight: 300;
+    letter-spacing: 0.15em;
+    margin-bottom: 32px;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.5s forwards;
+  }
 
+  .hero-desc {
+    max-width: 560px;
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: rgba(212,212,212,0.7);
+    margin-bottom: 48px;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.65s forwards;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    border: 1px solid rgba(201,168,76,0.3);
+    padding: 12px 28px;
+    font-size: 0.78rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    background: rgba(201,168,76,0.05);
+    opacity: 0;
+    animation: fadeUp 0.9s 0.8s forwards;
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    opacity: 0;
+    animation: fadeUp 1s 1.2s forwards;
+  }
+
+  .hero-scroll span {
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold-dim);
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 50px;
+    background: linear-gradient(to bottom, var(--gold-dim), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.4; transform: scaleY(1); }
+    50% { opacity: 1; transform: scaleY(1.2); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── DIVIDER ─── */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin: 0 auto 60px;
+    max-width: 320px;
+  }
+  .divider-line { flex: 1; height: 1px; background: linear-gradient(to right, transparent, var(--gold-dim)); }
+  .divider-line.right { background: linear-gradient(to left, transparent, var(--gold-dim)); }
+  .divider-diamond {
+    width: 8px; height: 8px;
+    background: var(--gold);
+    transform: rotate(45deg);
+  }
+
+  /* ─── SECTION ─── */
+  section {
+    padding: 100px 40px;
+  }
+
+  .section-label {
+    text-align: center;
+    font-size: 0.68rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+
+  h2.section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 4vw, 3.2rem);
+    font-weight: 300;
+    color: var(--white);
+    text-align: center;
+    margin-bottom: 60px;
+  }
+
+  h2.section-title em { color: var(--gold); font-style: italic; }
+
+  /* ─── SERVICES ─── */
+  #services { background: var(--dark); }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1px;
+    max-width: 1200px;
+    margin: 0 auto;
+    border: 1px solid rgba(201,168,76,0.1);
+  }
+
+  .service-card {
+    background: var(--card);
+    padding: 48px 36px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.4s;
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+    transform: scaleX(0);
+    transition: transform 0.5s;
+  }
+
+  .service-card:hover { background: #1a1a1a; }
+  .service-card:hover::before { transform: scaleX(1); }
+
+  .service-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.5rem;
+    color: rgba(201,168,76,0.08);
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+
+  .service-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 12px;
+  }
+
+  .service-card p {
+    font-size: 0.88rem;
+    line-height: 1.75;
+    color: rgba(212,212,212,0.65);
+    margin-bottom: 16px;
+  }
+
+  .service-badge {
+    display: inline-block;
+    padding: 5px 14px;
+    border: 1px solid var(--gold-dim);
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  /* ─── INNOVATION ─── */
+  #innovation {
+    background: var(--black);
+    text-align: center;
+  }
+
+  .innovation-inner {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .innovation-inner p {
+    font-size: 1.05rem;
+    line-height: 1.9;
+    color: rgba(212,212,212,0.7);
+  }
+
+  .innovation-inner strong { color: var(--gold-light); }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    margin-top: 64px;
+    border: 1px solid rgba(201,168,76,0.12);
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .stat {
+    background: var(--card);
+    padding: 36px 20px;
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.8rem;
+    font-weight: 600;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .stat-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(212,212,212,0.5);
+  }
+
+  /* ─── BOOKING ─── */
+  #booking { background: var(--dark); }
+
+  .booking-wrap {
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  .booking-intro {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+
+  .booking-intro p {
+    font-size: 0.9rem;
+    color: rgba(212,212,212,0.6);
+  }
+
+  .booking-intro .avail {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 8px 24px;
+    border: 1px solid rgba(201,168,76,0.3);
+    color: var(--gold);
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+  }
+
+  .booking-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: rgba(201,168,76,0.12);
+    border: 1px solid rgba(201,168,76,0.12);
+  }
+
+  .booking-panel {
+    background: var(--card);
+    padding: 36px;
+  }
+
+  .panel-title {
+    font-size: 0.65rem;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--gold-dim);
+    margin-bottom: 24px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+  }
+
+  /* Calendar */
+  .cal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+  }
+
+  .cal-month {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    color: var(--white);
+    font-weight: 600;
+  }
+
+  .cal-arrow {
+    background: transparent;
+    border: 1px solid rgba(201,168,76,0.25);
+    color: var(--gold);
+    width: 34px; height: 34px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.25s;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .cal-arrow:hover { background: var(--gold); color: var(--black); }
+
+  .cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    text-align: center;
+  }
+
+  .cal-day-name {
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    color: rgba(201,168,76,0.45);
+    padding: 4px 0 10px;
+    text-transform: uppercase;
+  }
+
+  .cal-day {
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.82rem;
+    color: var(--text);
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.2s;
+    border: 1px solid transparent;
+  }
+
+  .cal-day:hover:not(.empty):not(.past):not(.cal-day-off) {
+    border-color: rgba(201,168,76,0.4);
+    color: var(--gold);
+  }
+
+  .cal-day.selected {
+    background: var(--gold);
+    color: var(--black);
+    font-weight: 600;
+  }
+
+  .cal-day.today {
+    border-color: rgba(201,168,76,0.3);
+    color: var(--gold-light);
+  }
+
+  .cal-day.past, .cal-day.empty, .cal-day.cal-day-off {
+    color: rgba(212,212,212,0.18);
+    cursor: default;
+    pointer-events: none;
+  }
+
+  .cal-day.cal-day-off {
+    color: rgba(255,80,80,0.25);
+  }
+
+  /* Time Slots */
+  .slots-placeholder {
+    text-align: center;
+    padding: 40px 20px;
+    color: rgba(212,212,212,0.25);
+    font-size: 0.84rem;
+    letter-spacing: 0.08em;
+    border: 1px dashed rgba(201,168,76,0.1);
+  }
+
+  .slots-placeholder span { font-size: 2rem; display: block; margin-bottom: 12px; opacity: 0.4; }
+
+  .slots-group { margin-bottom: 28px; }
+
+  .slots-group-title {
+    font-size: 0.62rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: rgba(201,168,76,0.4);
+    margin-bottom: 12px;
+  }
+
+  .slots-flex {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .slot-btn {
+    background: transparent;
+    border: 1px solid rgba(201,168,76,0.3);
+    color: var(--gold-light);
+    padding: 10px 18px;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.82rem;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    transition: all 0.25s;
+  }
+
+  .slot-btn:hover, .slot-btn.selected-slot {
+    background: var(--gold);
+    color: var(--black);
+    border-color: var(--gold);
+  }
+
+  .slot-full-tag {
+    padding: 10px 18px;
+    border: 1px solid rgba(255,60,60,0.18);
+    color: rgba(255,80,80,0.5);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+  }
+
+  /* Confirm Bar */
+  .confirm-bar {
+    margin-top: 36px;
+    padding: 28px 36px;
+    background: rgba(201,168,76,0.04);
+    border: 1px solid rgba(201,168,76,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .confirm-summary {
+    font-size: 0.88rem;
+    color: rgba(212,212,212,0.7);
+    line-height: 1.6;
+  }
+
+  .confirm-summary strong { color: var(--gold-light); display: block; font-size: 1rem; }
+
+  .confirm-btn {
+    background: var(--gold);
+    color: var(--black);
+    border: none;
+    padding: 14px 36px;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s;
+    white-space: nowrap;
+  }
+
+  .confirm-btn:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .confirm-btn:disabled { opacity: 0.35; cursor: not-allowed; transform: none; }
+
+  @media (max-width: 768px) {
+    .booking-layout { grid-template-columns: 1fr; }
+    .booking-panel { padding: 28px 20px; }
+    .confirm-bar { flex-direction: column; align-items: flex-start; }
+    .confirm-btn { width: 100%; text-align: center; }
+  }
+
+  /* ─── GALLERY ─── */
+  #gallery { background: var(--black); }
+
+  .gallery-wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .gallery-track {
+    position: relative;
+    border: 1px solid rgba(201,168,76,0.15);
+    overflow: hidden;
+    background: #0a0a0a;
+    aspect-ratio: 16/9;
+  }
+
+  .gallery-track img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+  }
+
+  .gallery-track img.active { opacity: 1; }
+
+  .gallery-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(8,8,8,0.7);
+    border: 1px solid rgba(201,168,76,0.3);
+    color: var(--gold);
+    width: 48px; height: 48px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+    z-index: 2;
+  }
+
+  .gallery-nav:hover { background: var(--gold); color: var(--black); }
+  .gallery-nav.prev { left: -24px; }
+  .gallery-nav.next { right: -24px; }
+
+  .gallery-dots {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 24px;
+  }
+
+  .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--gold-dim);
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .dot.active {
+    background: var(--gold);
+    transform: scale(1.4);
+  }
+
+  .gallery-label {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 0.72rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: rgba(201,168,76,0.4);
+  }
+
+  /* ─── ACTIONS ─── */
+  #actions { background: var(--dark); }
+
+  .actions-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    max-width: 800px;
+    margin: 0 auto;
+    border: 1px solid rgba(201,168,76,0.1);
+  }
+
+  .action-card {
+    background: var(--card);
+    padding: 60px 40px;
+    text-align: center;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    transition: background 0.3s;
+  }
+
+  .action-card:hover { background: #1a1a1a; }
+
+  .action-icon {
+    font-size: 2.2rem;
+    margin-bottom: 20px;
+    display: block;
+  }
+
+  .action-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    color: var(--white);
+    margin-bottom: 10px;
+  }
+
+  .action-card p {
+    font-size: 0.84rem;
+    color: rgba(212,212,212,0.5);
+    line-height: 1.7;
+    margin-bottom: 24px;
+  }
+
+  .action-btn {
+    display: inline-block;
+    border: 1px solid var(--gold-dim);
+    color: var(--gold);
+    padding: 10px 28px;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    transition: all 0.3s;
+    text-decoration: none;
+  }
+
+  .action-card:hover .action-btn {
+    background: var(--gold);
+    color: var(--black);
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--black);
+    border-top: 1px solid rgba(201,168,76,0.15);
+    padding: 80px 40px 40px;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 60px;
+    max-width: 1100px;
+    margin: 0 auto 60px;
+  }
+
+  .footer-brand h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    color: var(--gold);
+    margin-bottom: 12px;
+    font-weight: 600;
+  }
+
+  .footer-brand p {
+    font-size: 0.85rem;
+    line-height: 1.8;
+    color: rgba(212,212,212,0.5);
+    max-width: 280px;
+  }
+
+  .footer-col h4 {
+    font-size: 0.68rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+
+  .footer-col p, .footer-col a {
+    font-size: 0.85rem;
+    line-height: 2;
+    color: rgba(212,212,212,0.5);
+    text-decoration: none;
+    display: block;
+  }
+
+  .footer-col a:hover { color: var(--gold); }
+
+  .footer-bottom {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding-top: 30px;
+    border-top: 1px solid rgba(201,168,76,0.08);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.75rem;
+    color: rgba(212,212,212,0.3);
+  }
+
+  .footer-gst {
+    letter-spacing: 0.1em;
+    color: rgba(201,168,76,0.4);
+  }
+
+  /* ─── WA FLOAT ─── */
+  .wa-float {
+    position: fixed;
+    bottom: 32px;
+    right: 32px;
+    z-index: 99;
+    background: #25D366;
+    width: 58px; height: 58px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 24px rgba(37,211,102,0.35);
+    text-decoration: none;
+    transition: transform 0.3s;
+  }
+
+  .wa-float:hover { transform: scale(1.1); }
+  .wa-float svg { width: 30px; height: 30px; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+
+    section { padding: 70px 24px; }
+
+    .footer-grid { grid-template-columns: 1fr; gap: 40px; }
+    .actions-grid { grid-template-columns: 1fr; }
+    .stats-row { grid-template-columns: 1fr; }
+
+    .gallery-nav.prev { left: 8px; }
+    .gallery-nav.next { right: 8px; }
+  }
 </style>
 </head>
-
 <body>
 
-<header>
+<!-- WhatsApp Float -->
+<a class="wa-float" href="https://wa.me/919952469738" target="_blank" aria-label="WhatsApp">
+  <svg viewBox="0 0 32 32" fill="white" xmlns="http://www.w3.org/2000/svg">
+    <path d="M16 2C8.27 2 2 8.27 2 16c0 2.44.66 4.73 1.8 6.72L2 30l7.5-1.77A13.94 13.94 0 0016 30c7.73 0 14-6.27 14-14S23.73 2 16 2zm6.89 19.57c-.29.82-1.69 1.57-2.33 1.63-.6.06-1.17.29-3.94-.82-3.32-1.34-5.46-4.73-5.62-4.95-.16-.22-1.35-1.79-1.35-3.42s.85-2.42 1.16-2.75c.3-.33.66-.41.88-.41l.64.01c.2.01.48-.08.75.57.28.67.97 2.34 1.05 2.5.08.17.14.36.03.58-.11.22-.17.36-.33.55-.17.19-.35.43-.5.58-.17.17-.35.35-.15.68.2.33.9 1.48 1.94 2.4 1.33 1.18 2.45 1.55 2.79 1.72.33.17.53.14.72-.08.2-.22.84-.98 1.07-1.32.22-.33.44-.28.75-.17.3.11 1.92.91 2.25 1.07.33.17.55.25.63.39.08.14.08.83-.21 1.64z"/>
+  </svg>
+</a>
 
-<h1>Esthetic Dental Lab</h1>
+<!-- Navigation -->
+<nav>
+  <div class="nav-logo">Esthetic Dental Lab</div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#booking">Booking</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#actions">Doctors</a></li>
+  </ul>
+  <a class="nav-cta" href="https://wa.me/919952469738" target="_blank">Contact</a>
+</nav>
 
-<p>Precision • Perfection • Esthetic Excellence</p>
-
-</header>
-
+<!-- Hero -->
 <div class="hero">
-
-<h2>Digital Dentistry Innovation in Trichy</h2>
-
-<p>
-
-First installation of Chamlian NCL-100 DMLS Machine in our region.
-
-Berilium Free Cobalt Chromium Metal.
-
-</p>
-
+  <p class="hero-tag">Trichy · Tamil Nadu · Est. Digital Lab</p>
+  <h1>Esthetic<br><span>Dental Lab</span></h1>
+  <p class="hero-sub">Precision · Perfection · Excellence</p>
+  <p class="hero-desc">
+    Digital dentistry innovation in Trichy — home to the first installation of the
+    Chamlian NCL-100 DMLS Machine in our region, delivering Beryllium-Free Cobalt Chromium restorations.
+  </p>
+  <div class="hero-badge">Digital Dentistry Innovation · Trichy</div>
+  <div class="hero-scroll">
+    <span>Explore</span>
+    <div class="scroll-line"></div>
+  </div>
 </div>
 
-<section class="section">
+<!-- Services -->
+<section id="services">
+  <p class="section-label">What We Offer</p>
+  <h2 class="section-title">Our <em>Services</em></h2>
+  <div class="services-grid">
 
-<h2>Our Services</h2>
+    <div class="service-card">
+      <div class="service-num">01</div>
+      <h3>Crown & Bridge</h3>
+      <p>Precision-milled crown restorations engineered for perfect marginal clearance and long-term clinical performance.</p>
+    </div>
 
-<div class="services">
+    <div class="service-card">
+      <div class="service-num">02</div>
+      <h3>Zirconia</h3>
+      <p>Premium multi-layered zirconia restorations with exceptional translucency and natural aesthetics.</p>
+      <span class="service-badge">Lifetime Warranty</span>
+    </div>
 
-<div class="card">
+    <div class="service-card">
+      <div class="service-num">03</div>
+      <h3>Emax Veneers</h3>
+      <p>Ultra-thin ceramic veneers crafted for patients who demand the most esthetic anterior results possible.</p>
+      <span class="service-badge">15 Year Warranty</span>
+    </div>
 
-<h3>Crown & Bridge</h3>
+    <div class="service-card">
+      <div class="service-num">04</div>
+      <h3>Implant Restorations</h3>
+      <p>Digital implant workflows with highly accurate digital planning and fabrication for screw-retained and cement-retained options.</p>
+      <span class="service-badge">Free Intraoral Scan</span>
+    </div>
 
-<p>Precision crown restorations with perfect clearance.</p>
-
-</div>
-
-<div class="card">
-
-<h3>Zirconia</h3>
-
-<p>Premium zirconia restorations.</p>
-
-<p><b>Lifetime Warranty</b></p>
-
-</div>
-
-<div class="card">
-
-<h3>Emax Veneers</h3>
-
-<p>Ultra esthetic ceramic veneers.</p>
-
-<p><b>15 Year Warranty</b></p>
-
-</div>
-
-<div class="card">
-
-<h3>Implants</h3>
-
-<p>Digital implant restorations.</p>
-
-<p><b>FREE Intraoral Scan</b></p>
-
-</div>
-
-</div>
-
+  </div>
 </section>
 
-<section class="section">
+<!-- Innovation Strip -->
+<section id="innovation">
+  <p class="section-label">Our Technology</p>
+  <h2 class="section-title">Digital <em>Innovation</em></h2>
+  <div class="innovation-inner">
+    <p>
+      Esthetic Dental Lab houses the <strong>first Chamlian NCL-100 DMLS Machine</strong> installation
+      in the Trichy region — enabling us to produce <strong>Beryllium-Free Cobalt Chromium Metal</strong>
+      frameworks with unmatched precision, biocompatibility, and strength.
+      Every case benefits from our fully digital workflow — from intraoral scanning to final delivery.
+    </p>
 
-<h2>Intraoral Scanner Booking</h2>
-
-<p style="text-align:center">
-
-Available : 10:30 AM – 9:00 PM
-
-</p>
-
-<div style="text-align:center">
-
-<div class="slot" onclick="book('10:30 AM')">10:30</div>
-<div class="slot" onclick="book('11:15 AM')">11:15</div>
-<div class="slot" onclick="book('12:00 PM')">12:00</div>
-<div class="slot" onclick="book('12:45 PM')">12:45</div>
-
-<div style="color:red">4 PM – 7 PM FULLY BOOKED</div>
-
-<div class="slot" onclick="book('7:00 PM')">7:00</div>
-<div class="slot" onclick="book('7:45 PM')">7:45</div>
-
-</div>
-
+    <div class="stats-row">
+      <div class="stat">
+        <div class="stat-num">∞</div>
+        <div class="stat-label">Zirconia Warranty</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">15Y</div>
+        <div class="stat-label">Emax Warranty</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Digital Workflow</div>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section class="section">
+<!-- Booking -->
+<section id="booking">
+  <p class="section-label">Schedule a Scan</p>
+  <h2 class="section-title">Intraoral Scanner <em>Booking</em></h2>
+  <div class="booking-wrap">
 
-<h2>Gallery</h2>
+    <div class="booking-intro">
+      <p>Select a date and time — we confirm instantly via WhatsApp</p>
+      <span class="avail">Available: 10:30 AM – 9:00 PM &nbsp;|&nbsp; Mon – Sat</span>
+    </div>
 
-<div class="gallery">
+    <div class="booking-layout">
 
-<img src="scanner.jpg" class="active">
-<img src="machine.jpg">
-<img src="lab.jpg">
+      <!-- Left: Calendar -->
+      <div class="booking-panel">
+        <div class="panel-title">Step 1 — Choose a Date</div>
 
-</div>
+        <div class="cal-header">
+          <button class="cal-arrow" id="prevMonth">&#8592;</button>
+          <div class="cal-month" id="calMonthLabel"></div>
+          <button class="cal-arrow" id="nextMonth">&#8594;</button>
+        </div>
 
+        <div class="cal-grid" id="calGrid"></div>
+      </div>
+
+      <!-- Right: Time Slots -->
+      <div class="booking-panel">
+        <div class="panel-title">Step 2 — Choose a Time</div>
+
+        <div id="slotsContent">
+          <div class="slots-placeholder">
+            <span>🗓</span>
+            Select a date first to view available slots
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Confirm Bar -->
+    <div class="confirm-bar" id="confirmBar" style="display:none">
+      <div class="confirm-summary">
+        <strong id="confirmText">—</strong>
+        Tap below to confirm via WhatsApp. We'll respond within minutes.
+      </div>
+      <button class="confirm-btn" id="confirmBtn" onclick="confirmBooking()">
+        Confirm on WhatsApp
+      </button>
+    </div>
+
+  </div>
 </section>
 
-<section class="section review">
-
-<h2>Google Reviews</h2>
-
-<p>
-
-Click below to read and post reviews
-
-</p>
-
-<a href="https://g.page/r/CbFBahalamHvEBE/review" target="_blank">
-
-Leave Google Review
-
-</a>
-
+<!-- Gallery -->
+<section id="gallery">
+  <p class="section-label">Our Lab</p>
+  <h2 class="section-title">Work & <em>Gallery</em></h2>
+  <div class="gallery-wrap">
+    <div class="gallery-track">
+      <img src="scanner.jpg" class="active" alt="Intraoral Scanner">
+      <img src="machine.jpg" alt="DMLS Machine">
+      <img src="lab.jpg" alt="Lab View">
+    </div>
+    <button class="gallery-nav prev" onclick="moveSlide(-1)">&#8592;</button>
+    <button class="gallery-nav next" onclick="moveSlide(1)">&#8594;</button>
+    <div class="gallery-dots">
+      <div class="dot active" onclick="goSlide(0)"></div>
+      <div class="dot" onclick="goSlide(1)"></div>
+      <div class="dot" onclick="goSlide(2)"></div>
+    </div>
+    <div class="gallery-label" id="gallery-label">Intraoral Scanner</div>
+  </div>
 </section>
 
-<section class="section upload">
+<!-- Doctors / Actions -->
+<section id="actions">
+  <p class="section-label">For Doctors</p>
+  <h2 class="section-title">Work With <em>Us</em></h2>
+  <div class="actions-grid">
 
-<h2>Doctor Case Upload</h2>
+    <a class="action-card" href="https://g.page/r/CbFBahalamHvEBE/review" target="_blank">
+      <span class="action-icon">⭐</span>
+      <h3>Google Reviews</h3>
+      <p>Read what our partner dentists and clinics say about our precision and turnaround times.</p>
+      <span class="action-btn">Leave a Review</span>
+    </a>
 
-<p>Doctors can upload cases here</p>
+    <a class="action-card" href="https://forms.gle/" target="_blank">
+      <span class="action-icon">📤</span>
+      <h3>Case Upload</h3>
+      <p>Doctors can submit cases digitally — prescriptions, scans, and shade information in one place.</p>
+      <span class="action-btn">Upload Case</span>
+    </a>
 
-<a href="https://forms.gle/" target="_blank">
-
-Upload Case
-
-</a>
-
+  </div>
 </section>
 
+<!-- Footer -->
 <footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <h3>Esthetic Dental Lab</h3>
+      <p>Precision · Perfection · Esthetic Excellence<br>Trichy's premier digital dental laboratory.</p>
+    </div>
 
-<p>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <a href="tel:9952469738">+91 99524 69738</a>
+      <a href="https://wa.me/919952469738" target="_blank">WhatsApp</a>
+      <a href="https://g.page/r/CbFBahalamHvEBE/review" target="_blank">Google Reviews</a>
+    </div>
 
-Phone : 9952469738
+    <div class="footer-col">
+      <h4>Address</h4>
+      <p>No 15, Rajappa Nagar East<br>Rail Nagar, Ariyamangalam<br>Trichy – 620 010</p>
+    </div>
+  </div>
 
-</p>
-
-<p>
-
-No 15 Rajappa Nagar East  
-Rail Nagar  
-Ariyamangalam  
-Trichy 620010
-
-</p>
-
-<p>
-
-Founder : Dr Mohamed Yaseen  
-MD : Mohamed Rafeeq  
-Manager : Noor Ameen
-
-</p>
-
-<p>
-
-GST : 33BKQPM7312A2ZE
-
-</p>
-
+  <div class="footer-bottom">
+    <div>
+      Founder: Dr Mohamed Yaseen &nbsp;·&nbsp;
+      MD: Mohamed Rafeeq &nbsp;·&nbsp;
+      Manager: Noor Ameen
+    </div>
+    <div class="footer-gst">GST: 33BKQPM7312A2ZE</div>
+  </div>
 </footer>
 
 <script>
+  // Gallery
+  const galleryLabels = ['Intraoral Scanner', 'DMLS Machine', 'Lab View'];
+  let currentSlide = 0;
+  let autoTimer;
 
-function book(time){
+  function updateGallery() {
+    const imgs = document.querySelectorAll('.gallery-track img');
+    const dots = document.querySelectorAll('.dot');
+    imgs.forEach((img, i) => img.classList.toggle('active', i === currentSlide));
+    dots.forEach((dot, i) => dot.classList.toggle('active', i === currentSlide));
+    document.getElementById('gallery-label').textContent = galleryLabels[currentSlide];
+  }
 
-var msg="Hello Esthetic Dental Lab, I want to book Intraoral Scan Appointment at "+time;
+  function moveSlide(dir) {
+    const imgs = document.querySelectorAll('.gallery-track img');
+    currentSlide = (currentSlide + dir + imgs.length) % imgs.length;
+    updateGallery();
+    resetAuto();
+  }
 
-window.open("https://wa.me/919952469738?text="+msg);
+  function goSlide(n) {
+    currentSlide = n;
+    updateGallery();
+    resetAuto();
+  }
 
-}
+  function resetAuto() {
+    clearInterval(autoTimer);
+    autoTimer = setInterval(() => moveSlide(1), 4000);
+  }
 
-var slide=0;
+  resetAuto();
 
-setInterval(function(){
+  // ─── CALENDAR BOOKING ───
+  const DAY_NAMES = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  const MONTH_NAMES = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 
-var images=document.querySelectorAll(".gallery img");
+  // Slots config: key = day of week (0=Sun,6=Sat), value = slot list
+  // Sunday (0) = closed
+  const ALL_SLOTS = {
+    morning:  ['10:30 AM','11:15 AM','12:00 PM','12:45 PM'],
+    afternoon:[], // 4-7 PM fully booked — kept empty
+    evening:  ['7:00 PM','7:45 PM','8:30 PM']
+  };
 
-images[slide].classList.remove("active");
+  // Specific dates that are fully booked (YYYY-MM-DD)
+  const BOOKED_DATES = [];
 
-slide=(slide+1)%images.length;
+  // Afternoon block label
+  const AFTERNOON_FULL = '4:00 PM – 7:00 PM';
 
-images[slide].classList.add("active");
+  let viewYear, viewMonth, selectedDate = null, selectedTime = null;
 
-},3000);
+  function initCalendar() {
+    const today = new Date();
+    viewYear = today.getFullYear();
+    viewMonth = today.getMonth();
+    renderCalendar();
+  }
 
+  function renderCalendar() {
+    const today = new Date();
+    today.setHours(0,0,0,0);
+
+    document.getElementById('calMonthLabel').textContent =
+      MONTH_NAMES[viewMonth] + ' ' + viewYear;
+
+    const grid = document.getElementById('calGrid');
+    grid.innerHTML = '';
+
+    // Day name headers
+    DAY_NAMES.forEach(d => {
+      const el = document.createElement('div');
+      el.className = 'cal-day-name';
+      el.textContent = d;
+      grid.appendChild(el);
+    });
+
+    const firstDay = new Date(viewYear, viewMonth, 1).getDay();
+    const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+
+    // Empty cells before 1st
+    for (let i = 0; i < firstDay; i++) {
+      const el = document.createElement('div');
+      el.className = 'cal-day empty';
+      grid.appendChild(el);
+    }
+
+    for (let d = 1; d <= daysInMonth; d++) {
+      const date = new Date(viewYear, viewMonth, d);
+      date.setHours(0,0,0,0);
+      const el = document.createElement('div');
+      el.className = 'cal-day';
+      el.textContent = d;
+
+      const isoStr = isoDate(viewYear, viewMonth, d);
+      const isSunday = date.getDay() === 0;
+      const isPast = date < today;
+      const isBookedOut = BOOKED_DATES.includes(isoStr);
+
+      if (isPast) el.classList.add('past');
+      else if (isSunday || isBookedOut) el.classList.add('cal-day-off');
+      else {
+        if (date.toDateString() === today.toDateString()) el.classList.add('today');
+        if (selectedDate === isoStr) el.classList.add('selected');
+        el.addEventListener('click', () => selectDate(isoStr, el));
+      }
+
+      grid.appendChild(el);
+    }
+  }
+
+  function isoDate(y, m, d) {
+    return y + '-' + String(m+1).padStart(2,'0') + '-' + String(d).padStart(2,'0');
+  }
+
+  function selectDate(iso, el) {
+    selectedDate = iso;
+    selectedTime = null;
+    document.querySelectorAll('.cal-day.selected').forEach(e => e.classList.remove('selected'));
+    el.classList.add('selected');
+    renderSlots();
+    updateConfirmBar();
+  }
+
+  function renderSlots() {
+    const container = document.getElementById('slotsContent');
+    const [y,m,d] = selectedDate.split('-').map(Number);
+    const dateObj = new Date(y, m-1, d);
+    const label = dateObj.toLocaleDateString('en-IN', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
+
+    let html = `<div style="font-family:'Cormorant Garamond',serif;font-size:1.05rem;color:var(--gold-light);margin-bottom:22px;">${label}</div>`;
+
+    html += `<div class="slots-group">
+      <div class="slots-group-title">Morning</div>
+      <div class="slots-flex">`;
+    ALL_SLOTS.morning.forEach(t => {
+      html += `<button class="slot-btn" onclick="selectTime('${t}',this)">${t}</button>`;
+    });
+    html += `</div></div>`;
+
+    html += `<div class="slots-group">
+      <div class="slots-group-title">Afternoon</div>
+      <div class="slots-flex">
+        <div class="slot-full-tag">${AFTERNOON_FULL} · Fully Booked</div>
+      </div>
+    </div>`;
+
+    html += `<div class="slots-group">
+      <div class="slots-group-title">Evening</div>
+      <div class="slots-flex">`;
+    ALL_SLOTS.evening.forEach(t => {
+      html += `<button class="slot-btn" onclick="selectTime('${t}',this)">${t}</button>`;
+    });
+    html += `</div></div>`;
+
+    container.innerHTML = html;
+  }
+
+  function selectTime(time, btn) {
+    selectedTime = time;
+    document.querySelectorAll('.slot-btn.selected-slot').forEach(b => b.classList.remove('selected-slot'));
+    btn.classList.add('selected-slot');
+    updateConfirmBar();
+  }
+
+  function updateConfirmBar() {
+    const bar = document.getElementById('confirmBar');
+    const text = document.getElementById('confirmText');
+    if (selectedDate && selectedTime) {
+      const [y,m,d] = selectedDate.split('-').map(Number);
+      const dateObj = new Date(y, m-1, d);
+      const dateStr = dateObj.toLocaleDateString('en-IN', { weekday:'short', day:'numeric', month:'short', year:'numeric' });
+      text.textContent = dateStr + '  ·  ' + selectedTime;
+      bar.style.display = 'flex';
+    } else if (selectedDate) {
+      bar.style.display = 'none';
+    }
+  }
+
+  function confirmBooking() {
+    if (!selectedDate || !selectedTime) return;
+    const [y,m,d] = selectedDate.split('-').map(Number);
+    const dateObj = new Date(y, m-1, d);
+    const dateStr = dateObj.toLocaleDateString('en-IN', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
+    const msg = encodeURIComponent(
+      'Hello Esthetic Dental Lab,\nI want to book an Intraoral Scan Appointment.\n\nDate: ' + dateStr + '\nTime: ' + selectedTime + '\n\nPlease confirm my booking.'
+    );
+    window.open('https://wa.me/919952469738?text=' + msg);
+  }
+
+  document.getElementById('prevMonth').addEventListener('click', () => {
+    viewMonth--;
+    if (viewMonth < 0) { viewMonth = 11; viewYear--; }
+    renderCalendar();
+  });
+
+  document.getElementById('nextMonth').addEventListener('click', () => {
+    viewMonth++;
+    if (viewMonth > 11) { viewMonth = 0; viewYear++; }
+    renderCalendar();
+  });
+
+  initCalendar();
+
+  // Nav shrink on scroll
+  window.addEventListener('scroll', () => {
+    document.querySelector('nav').style.padding =
+      window.scrollY > 60 ? '12px 50px' : '18px 50px';
+  });
+
+  // Fade-in on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.service-card, .stat, .action-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(28px)';
+    el.style.transition = 'opacity 0.7s ease, transform 0.7s ease';
+    observer.observe(el);
+  });
 </script>
 
 </body>
